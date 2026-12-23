@@ -12,7 +12,7 @@
 
 ## Baixar e começar
 
-1. Baixe o instalador **Orbita-Dive-0.1.59-x64.msi** na página de [Releases](../../releases).
+1. Baixe o instalador **Orbita-Dive-0.1.59-x64.msi** na página de [Releases](../../releases/tag/v0.1.59).
 2. Instale, abra o Órbita Dive e vá a **Modelo e conexão**.
 3. Configure seu provedor de visão e sua transcrição em **Voz e privacidade**.
 4. Pressione Alt + Espaço para digitar um comando, ou configure o microfone e diga **Órbita** seguido da ação.
@@ -36,7 +36,7 @@ Exemplos: “maximizar Brave”, “abrir nova aba”, “pesquisar Gmail”, �
 
 ## Compilar
 
-Requisitos: .NET SDK 9 e PowerShell. A execução gráfica exige um desktop Windows interativo.
+Baixe e extraia o [código-fonte completo (ZIP)](../../releases/download/v0.1.59/Orbita-Dive-0.1.59-publicacao.zip). O repositório disponibiliza o pacote-fonte completo para compilação. Requisitos: .NET SDK 9 e PowerShell. A execução gráfica exige um desktop Windows interativo.
 
 ```powershell
 cd windows
@@ -45,7 +45,7 @@ dotnet test src/Benson.Tests/Benson.Tests.csproj -c Release
 .\scripts\build.ps1 -Runtime win-x64 -Configuration Release -SkipTests
 ```
 
-O resultado está em `windows/dist/OrbitaDive-win-x64/`. Preserve toda a pasta Resources e as licenças. Consulte a [documentação do MSI](windows/installer/README.md).
+O resultado está em `windows/dist/OrbitaDive-win-x64/`. Preserve toda a pasta Resources e as licenças. Consulte também `windows/installer/README.md` dentro do pacote de fontes.
 
 ## Validação, privacidade e segurança
 
