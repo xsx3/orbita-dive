@@ -6,18 +6,26 @@
 
 | Plataforma | Status |
 |---|---|
-| Windows 10/11 (x64) | Disponível — versão 0.1.59; teste real em Windows 11 |
+| Windows 10/11 (x64) | Disponível — versão 0.1.61; motor testado no Windows 11 |
 | Linux | Em desenvolvimento (planejamento; próxima plataforma) |
 | macOS | Em desenvolvimento (planejamento; após Linux) |
 
 ## Baixar e começar
 
-1. Baixe o instalador **Orbita-Dive-0.1.59-x64.msi** na página de [Releases](../../releases/tag/v0.1.59).
+1. Baixe o instalador **Orbita-Dive-0.1.61-x64.msi** na página de [Releases](../../releases).
 2. Instale, abra o Órbita Dive e vá a **Modelo e conexão**.
-3. Configure seu provedor de visão e sua transcrição em **Voz e privacidade**.
+3. Para usar o motor de IA, configure um provedor de visão e, para usar voz, um transcritor em **Voz e privacidade**. Os comandos locais digitados não precisam de chave de API.
 4. Pressione Alt + Espaço para digitar um comando, ou configure o microfone e diga **Órbita** seguido da ação.
 
 Exemplos: “maximizar Brave”, “abrir nova aba”, “pesquisar Gmail”, “clique no primeiro link”, “volte à página anterior” e “pause o vídeo”.
+
+### Selecionar controles pelo número (novo na 0.1.61)
+ 
+1. Deixe o navegador em foco. No campo de comando, digite ou diga **mostrar números**.
+2. Aparecem números sobre links e botões acionáveis visíveis. Diga **clique no número sete** ou digite o número que aparece no controle desejado.
+3. Após selecionar um controle, a numeração é ocultada. Caso role a página, navegue ou troque de janela, números desatualizados perdem validade. Diga **mostrar números** novamente. Para sair do modo, diga **ocultar números**.
+
+O modo usa a UI Automation do Windows, sem modelo de visão, sem extensão de navegador e sem cliques por aproximação de texto ou imagem. Aceita até 50 controles, evita marcas sobrepostas e contém proteções contra repetir um acionamento ou usar mapa desatualizado. A cobertura depende dos controles expostos pelo navegador; não é uma numeração de todos os textos ou de todos os aplicativos. O modo por voz continua usando o transcritor que você configurou. No primeiro uso do campo de comandos aparece uma dica discreta sobre a função, sem abrir modal.
 
 ### Importante: a ferramenta não inclui serviço de IA nem cotas de API
 
@@ -34,9 +42,13 @@ Exemplos: “maximizar Brave”, “abrir nova aba”, “pesquisar Gmail”, �
 - Seleção independente de modelos de visão e transcrição, entradas por voz ou texto.
 - Configurações de privacidade e confirmação de ações sensíveis; credenciais protegidas pelo Windows.
 
+## Atualizar
+
+Feche o Órbita Dive antes de executar o MSI mais recente. O instalador atualiza a pasta do programa por usuário e mantém dados, modelos e credenciais no perfil existente. Se for oferecido o atualizador EXE separado, ele aceita apenas os executáveis oficiais exatos da 0.1.59 ou da prévia 0.1.60, confere a integridade da carga e preserva uma cópia de segurança do executável anterior. O MSI é a opção indicada para instalações novas e para atualizar também o registro do Windows Installer.
+
 ## Compilar
 
-Baixe e extraia o [código-fonte completo (ZIP)](../../releases/download/v0.1.59/Orbita-Dive-0.1.59-publicacao.zip). O repositório disponibiliza o pacote-fonte completo para compilação. Requisitos: .NET SDK 9 e PowerShell. A execução gráfica exige um desktop Windows interativo.
+Baixe e extraia o pacote de fonte completo **Orbita-Dive-0.1.61-publicacao.zip** na página de Releases (não o arquivo ZIP automático do repositório). Requisitos: .NET SDK 9 e PowerShell. A execução gráfica exige um desktop Windows interativo.
 
 ```powershell
 cd windows
@@ -45,11 +57,11 @@ dotnet test src/Benson.Tests/Benson.Tests.csproj -c Release
 .\scripts\build.ps1 -Runtime win-x64 -Configuration Release -SkipTests
 ```
 
-O resultado está em `windows/dist/OrbitaDive-win-x64/`. Preserve toda a pasta Resources e as licenças. Consulte também `windows/installer/README.md` dentro do pacote de fontes.
+O resultado está em `windows/dist/OrbitaDive-win-x64/`. Preserve toda a pasta Resources e as licenças. Consulte a [documentação do MSI](windows/installer/README.md).
 
 ## Validação, privacidade e segurança
 
-A primeira publicação é a versão experimental 0.1.59: 797 testes automatizados passaram; Pedro aprovou o teste em seu Windows 11/Brave. Isso não garante compatibilidade com todos os aplicativos, computadores ou provedores. O MSI foi extraído e verificado, mas ainda não possui assinatura de código. Não desative SmartScreen ou Defender para instalar. Confira o SHA-256 da release e relate alertas pelos Issues.
+A versão 0.1.61 passou por 826 testes automatizados. O motor de números foi aprovado pelo responsável pelo projeto no Windows 11/Brave na versão de teste 0.1.60; a 0.1.61 acrescenta apenas a dica de descoberta no campo de comandos. A validação do instalador desta versão em uma instalação limpa de Windows ainda está pendente. Isso não garante compatibilidade com todos os aplicativos, computadores ou provedores. O instalador não possui assinatura de código. Não desative SmartScreen ou Defender para instalar. Confira o SHA-256 da release e relate alertas pelos Issues.
 
 Não compartilhe chaves, logs com dados pessoais, configurações privadas ou gravações de tela ao relatar problemas. Alguns comandos usam serviços externos; verifique a política de privacidade pertinente.
 
