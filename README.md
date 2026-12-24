@@ -6,13 +6,14 @@
 
 | Plataforma | Status |
 |---|---|
-| Windows 10/11 (x64) | Estável 0.1.88 (versão mais recente) |
+| Windows 10/11 (x64) | Estável 0.1.88; pré-release 0.1.89 disponível |
 | Linux | Desenvolvimento em pausa; sem lançamento público |
 | macOS | Planejado; sem lançamento público |
 
 ## Versões disponíveis
 
 - **Estável recomendada: 0.1.88** — [Release](https://github.com/xsx3/orbita-dive/releases/tag/v0.1.88) · [MSI x64](https://github.com/xsx3/orbita-dive/releases/download/v0.1.88/Orbita-Dive-0.1.88-x64.msi) · [Código-fonte completo](https://github.com/xsx3/orbita-dive/releases/download/v0.1.88/Orbita-Dive-0.1.88-publicacao.zip).
+- **Pré-release 0.1.89** — [MSI x64](https://github.com/xsx3/orbita-dive/releases/download/v0.1.89/Orbita-Dive-0.1.89-x64.msi) · [código-fonte completo](https://github.com/xsx3/orbita-dive/releases/download/v0.1.89/Orbita-Dive-0.1.89-publicacao.zip) · [notas e correções](https://github.com/xsx3/orbita-dive/releases/tag/v0.1.89). Não substitui a estável.
 - **Versões anteriores:** [0.1.71 estável anterior](https://github.com/xsx3/orbita-dive/releases/tag/v0.1.71) · [0.1.86 pré-release anterior](https://github.com/xsx3/orbita-dive/releases/tag/v0.1.86) · [histórico completo](https://github.com/xsx3/orbita-dive/releases).
 
 > [!IMPORTANT]
@@ -40,7 +41,7 @@ A partir da **versão 0.1.71**, a numeração prioriza o conteúdo real da pági
 ### Comandos locais
 
 - **Janelas:** “fechar a janela”, “minimize Spotify”, “maximizar Brave”, “restaurar a janela”, “encaixe a janela à esquerda”, “mova a janela para o segundo monitor”. Um comando genérico sem monitor usa a janela elegível mais à frente no monitor principal; é possível indicar o monitor explicitamente. O fechamento não força o encerramento do processo nem confirma diálogos de salvar.
-- **Windows:** “abra o menu iniciar”, “mostrar área de trabalho”, “abra configurações de som”, “abra Downloads” ou “abrir Este Computador”. A cobertura é de destinos conhecidos, não de todos os ajustes do sistema. 
+- **Windows:** “abra o menu iniciar”, “clique na bandeira do Windows” e “clique em Pesquisar no Windows” (os dois últimos na pré-release 0.1.89), “mostrar área de trabalho”, “abra configurações de som”, “abra Downloads” ou “abrir Este Computador”. A cobertura é de destinos conhecidos, não de todos os ajustes do sistema. 
 - **Aplicativos:** “abra Spotify”; na área de trabalho ativa, o nome exato e único de um ícone também pode abrir o programa.
 - **Teclado:** “enviar”, “Enter” ou “tecla Enter” no alvo confirmado. Ditado literal não é convertido em tecla.
 - **Rolagem:** “rolar pra baixo/cima” executa uma única rolagem de cerca de 30% da área visível quando as métricas de rolagem estão disponíveis. Transcrições direcionais ambíguas não acionam rolagem; buscas explícitas por conteúdo podem usar uma sequência limitada e dependente de progresso. O aplicativo contém proteções contra reexecuções sem nova solicitação.
@@ -81,7 +82,9 @@ O resultado está em `windows/dist/OrbitaDive-win-x64/`. Preserve toda a pasta R
 
 ## Validação, privacidade e segurança
 
-A versão 0.1.88 passou por **1.248 testes automatizados**, compilação Windows x64, conferência do MSI e teste de uso aprovado pelo mantenedor. A leitura semântica depende da acessibilidade do aplicativo, e o reconhecimento visual ainda pode não localizar ou acionar alguns controles. Isso não equivale a homologação universal de aplicativos, sites ou microfones. O instalador não possui assinatura de código; confira o SHA-256 e não desative SmartScreen ou Defender.
+A versão 0.1.88 passou por **1.248 testes automatizados**, compilação Windows x64, conferência do MSI e teste de uso aprovado pelo mantenedor. A pré-release 0.1.89 passou por **1.266 testes automatizados**, compilação Windows x64, conferência do MSI e teste de uso aprovado pelo mantenedor. A leitura semântica depende da acessibilidade do aplicativo, e o reconhecimento visual ainda pode não localizar ou acionar alguns controles. Isso não equivale a homologação universal de aplicativos, sites ou microfones. O instalador não possui assinatura de código; confira o SHA-256 e não desative SmartScreen ou Defender.
+
+Encontrou um problema na pré-release? [Abra uma issue](https://github.com/xsx3/orbita-dive/issues) informando a versão, o comando utilizado, o aplicativo/navegador, o resultado esperado e o que ocorreu.
 
 Não compartilhe chaves, logs com dados pessoais, configurações privadas ou gravações de tela ao relatar problemas. Alguns comandos usam serviços externos; verifique a política de privacidade pertinente.
 
