@@ -6,14 +6,14 @@
 
 | Plataforma | Status |
 |---|---|
-| Windows 10/11 (x64) | Estável 0.1.71; prévia 0.1.79 disponível |
-| Linux | Em desenvolvimento (planejamento; próxima plataforma) |
-| macOS | Em desenvolvimento (planejamento; após Linux) |
+| Windows 10/11 (x64) | Estável 0.1.71; prévia 0.1.86 disponível |
+| Linux | Desenvolvimento em pausa; sem lançamento público |
+| macOS | Planejado; sem lançamento público |
 
 ## Versões disponíveis
 
 - **Estável recomendada: 0.1.71** — [Release](https://github.com/xsx3/orbita-dive/releases/tag/v0.1.71) · [MSI x64](https://github.com/xsx3/orbita-dive/releases/download/v0.1.71/Orbita-Dive-0.1.71-x64.msi).
-- **Pré-release 0.1.79** — [MSI x64](https://github.com/xsx3/orbita-dive/releases/download/v0.1.79/Orbita-Dive-0.1.79-x64.msi) · [código-fonte completo](https://github.com/xsx3/orbita-dive/releases/download/v0.1.79/Orbita-Dive-0.1.79-publicacao.zip) · [notas da prévia](https://github.com/xsx3/orbita-dive/releases/tag/v0.1.79). Não substitui a versão estável.
+- **Pré-release 0.1.86** — [MSI x64](https://github.com/xsx3/orbita-dive/releases/download/v0.1.86/Orbita-Dive-0.1.86-x64.msi) · [código-fonte completo](https://github.com/xsx3/orbita-dive/releases/download/v0.1.86/Orbita-Dive-0.1.86-publicacao.zip) · [notas da prévia](https://github.com/xsx3/orbita-dive/releases/tag/v0.1.86). Não substitui a versão estável.
 
 > [!IMPORTANT]
 > **Para melhores resultados, configure o esforço de raciocínio da IA em Médio ou superior.** Abra **Modelo e conexão → Esforço** e escolha pelo menos **Médio**, quando o modelo/provedor oferecer essa opção. Nos testes de uso do projeto, elevar o esforço de Baixo para Médio melhorou significativamente a interpretação de comandos. Baixo e Mínimo priorizam velocidade e podem errar mais. Esforço maior pode aumentar o tempo de resposta e o consumo da API.
@@ -43,12 +43,12 @@ Na **versão 0.1.71**, a numeração prioriza o conteúdo real da página, consu
 - **Windows:** “abra o menu iniciar”, “mostrar área de trabalho”, “abra configurações de som”, “abra Downloads” ou “abrir Este Computador”. A cobertura é de destinos conhecidos, não de todos os ajustes do sistema. 
 - **Aplicativos:** “abra Spotify”; na área de trabalho ativa, o nome exato e único de um ícone também pode abrir o programa.
 - **Teclado:** “enviar”, “Enter” ou “tecla Enter” no alvo confirmado. Ditado literal não é convertido em tecla.
-- **Rolagem:** “rolar pra baixo/cima” executa um pequeno incremento único na estável; na prévia 0.1.79, avança cerca de 30% da área visível quando as métricas de rolagem estão disponíveis. Transcrições direcionais ambíguas não acionam rolagem; buscas explícitas por conteúdo podem usar uma sequência limitada e dependente de progresso. O aplicativo contém proteções contra reexecuções sem nova solicitação.
+- **Rolagem:** “rolar pra baixo/cima” executa um pequeno incremento único na estável; na prévia 0.1.86, avança cerca de 30% da área visível quando as métricas de rolagem estão disponíveis. Transcrições direcionais ambíguas não acionam rolagem; buscas explícitas por conteúdo podem usar uma sequência limitada e dependente de progresso. O aplicativo contém proteções contra reexecuções sem nova solicitação.
 
 ### Importante: a ferramenta não inclui serviço de IA nem cotas de API
 
 - **Visão e interpretação:** é necessária uma chave de API própria de um provedor compatível (OpenAI, Gemini, Cloudflare, Groq, etc., conforme suporte do modelo a imagens), ou uma conta ChatGPT Plus ou outro plano elegível ao login oficial para aplicativos de código aberto. A disponibilidade depende da conta e das regras do serviço.
-- **Transcrição:** configure separadamente um serviço compatível, com sua própria credencial, incluindo Deepgram Nova-3 na prévia 0.1.79, ou escolha um modelo local compatível e faça o download quando solicitado. O login do ChatGPT não fornece transcrição de áudio. O projeto não vende nem fornece cotas de transcrição.
+- **Transcrição:** configure separadamente um serviço compatível, com sua própria credencial, incluindo Deepgram Nova-3 na prévia 0.1.86, ou escolha um modelo local compatível e faça o download quando solicitado. O login do ChatGPT não fornece transcrição de áudio. O projeto não vende nem fornece cotas de transcrição.
 - **OpenCode:** se escolher a conexão local, instale e abra o [OpenCode Desktop](https://opencode.ai/) separadamente. As outras conexões não dependem dele.
 - Os serviços externos podem ter limites, custos e regras de privacidade próprios. Confira-os antes de enviar informações sensíveis.
 
@@ -67,7 +67,7 @@ Feche o Órbita Dive antes de executar o MSI da versão escolhida. O instalador 
 
 ## Compilar
 
-Baixe o pacote de fonte completo correspondente à versão escolhida: [0.1.71 estável](https://github.com/xsx3/orbita-dive/releases/download/v0.1.71/Orbita-Dive-0.1.71-publicacao.zip) ou [0.1.79 prévia](https://github.com/xsx3/orbita-dive/releases/download/v0.1.79/Orbita-Dive-0.1.79-publicacao.zip) (não o arquivo ZIP automático gerado pelo GitHub). Requisitos: .NET SDK 9 e PowerShell. A execução gráfica exige um desktop Windows interativo.
+Baixe o pacote de fonte completo correspondente à versão escolhida: [0.1.71 estável](https://github.com/xsx3/orbita-dive/releases/download/v0.1.71/Orbita-Dive-0.1.71-publicacao.zip) ou [0.1.86 prévia](https://github.com/xsx3/orbita-dive/releases/download/v0.1.86/Orbita-Dive-0.1.86-publicacao.zip) (não o arquivo ZIP automático gerado pelo GitHub). Requisitos: .NET SDK 9 e PowerShell. A execução gráfica exige um desktop Windows interativo.
 
 ```powershell
 cd windows
@@ -80,7 +80,7 @@ O resultado está em `windows/dist/OrbitaDive-win-x64/`. Preserve toda a pasta R
 
 ## Validação, privacidade e segurança
 
-A versão 0.1.71 passou por **1.069 testes automatizados**. A pré-release 0.1.79 passou por **1.196 testes automatizados**, compilação Windows x64 e validação de uso pelo mantenedor. A leitura semântica depende da acessibilidade do aplicativo, e o reconhecimento visual ainda pode não localizar ou acionar alguns controles. Isso não equivale a homologação universal de aplicativos, sites ou microfones. O instalador não possui assinatura de código; confira o SHA-256 e não desative SmartScreen ou Defender.
+A versão 0.1.71 passou por **1.069 testes automatizados**. A pré-release 0.1.86 passou por **1.213 testes automatizados**, compilação Windows x64 e conferência do MSI; a validação da correção antirrepetição em uso real permanece pendente. A leitura semântica depende da acessibilidade do aplicativo, e o reconhecimento visual ainda pode não localizar ou acionar alguns controles. Isso não equivale a homologação universal de aplicativos, sites ou microfones. O instalador não possui assinatura de código; confira o SHA-256 e não desative SmartScreen ou Defender.
 
 Não compartilhe chaves, logs com dados pessoais, configurações privadas ou gravações de tela ao relatar problemas. Alguns comandos usam serviços externos; verifique a política de privacidade pertinente.
 
