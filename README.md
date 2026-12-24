@@ -10,6 +10,10 @@
 | Linux | Desenvolvimento em pausa; sem lançamento público |
 | macOS | Planejado; sem lançamento público |
 
+## Demonstração em funcionamento
+
+![Órbita Dive controlando o Windows e navegando até o YouTube](orbita-dive-demonstracao.gif)
+
 ## Versões disponíveis
 
 - **Estável recomendada: 0.1.88** — [Release](https://github.com/xsx3/orbita-dive/releases/tag/v0.1.88) · [MSI x64](https://github.com/xsx3/orbita-dive/releases/download/v0.1.88/Orbita-Dive-0.1.88-x64.msi) · [Código-fonte completo](https://github.com/xsx3/orbita-dive/releases/download/v0.1.88/Orbita-Dive-0.1.88-publicacao.zip).
