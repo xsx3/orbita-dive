@@ -6,32 +6,40 @@
 
 | Plataforma | Status |
 |---|---|
-| Windows 10/11 (x64) | Disponível — versão 0.1.61; motor testado no Windows 11 |
+| Windows 10/11 (x64) | Disponível — versão 0.1.68 |
 | Linux | Em desenvolvimento (planejamento; próxima plataforma) |
 | macOS | Em desenvolvimento (planejamento; após Linux) |
 
 ## Baixar e começar
 
-1. Baixe o instalador **Orbita-Dive-0.1.61-x64.msi** na página de [Releases](../../releases).
+1. Baixe o [instalador MSI x64](https://github.com/xsx3/orbita-dive/releases/download/v0.1.68/Orbita-Dive-0.1.68-x64.msi) na página da [versão 0.1.68](https://github.com/xsx3/orbita-dive/releases/tag/v0.1.68).
 2. Instale, abra o Órbita Dive e vá a **Modelo e conexão**.
-3. Para usar o motor de IA, configure um provedor de visão e, para usar voz, um transcritor em **Voz e privacidade**. Os comandos locais digitados não precisam de chave de API.
+3. Para usar a IA, configure um provedor de visão; para usar voz, configure um transcritor em **Voz e privacidade**. Os comandos locais digitados não precisam de chave de API.
 4. Pressione Alt + Espaço para digitar um comando, ou configure o microfone e diga **Órbita** seguido da ação.
 
-Exemplos: “maximizar Brave”, “abrir nova aba”, “pesquisar Gmail”, “clique no primeiro link”, “volte à página anterior” e “pause o vídeo”.
+Exemplos: “maximizar Brave”, “abrir nova aba”, “pesquisar Gmail”, “clique no primeiro link”, “volte à página anterior”, “pause o vídeo” e “rolar pra baixo”.
 
-### Selecionar controles pelo número (novo na 0.1.61)
- 
-1. Deixe o navegador em foco. No campo de comando, digite ou diga **mostrar números**.
-2. Aparecem números sobre links e botões acionáveis visíveis. Diga **clique no número sete** ou digite o número que aparece no controle desejado.
-3. Após selecionar um controle, a numeração é ocultada. Caso role a página, navegue ou troque de janela, números desatualizados perdem validade. Diga **mostrar números** novamente. Para sair do modo, diga **ocultar números**.
+### Selecionar controles pelo número
 
-O modo usa a UI Automation do Windows, sem modelo de visão, sem extensão de navegador e sem cliques por aproximação de texto ou imagem. Aceita até 50 controles, evita marcas sobrepostas e contém proteções contra repetir um acionamento ou usar mapa desatualizado. A cobertura depende dos controles expostos pelo navegador; não é uma numeração de todos os textos ou de todos os aplicativos. O modo por voz continua usando o transcritor que você configurou. No primeiro uso do campo de comandos aparece uma dica discreta sobre a função, sem abrir modal.
+1. Deixe o navegador ou a área de trabalho em foco. No campo de comando, digite ou diga **mostrar números**.
+2. Aparecem números sobre controles acionáveis visíveis e, na área de trabalho, sobre ícones acessíveis. Diga **clique no número sete** ou digite o número desejado.
+3. Após selecionar um controle, a numeração é ocultada. Se a página rolar ou mudar, ou a janela mudar, o mapa anterior perde validade. Diga **mostrar números** novamente. Para sair do modo, diga **ocultar números**.
+
+O campo de comando mostra uma dica discreta sobre a função. O modo usa UI Automation do Windows, sem modelo de visão, extensão de navegador ou cliques por aproximação de texto. Os controles numerados dependem da acessibilidade exposta pelo aplicativo; não é uma numeração de todos os textos. As marcas são revalidadas antes de acionar o alvo. O modo por voz continua usando o transcritor configurado.
+
+### Comandos locais
+
+- **Janelas:** “fechar a janela”, “minimize Spotify”, “maximizar Brave”, “restaurar a janela”, “encaixe a janela à esquerda”, “mova a janela para o segundo monitor”. Um comando genérico sem monitor usa a janela elegível mais à frente no monitor principal; é possível indicar o monitor explicitamente. O fechamento não força o encerramento do processo nem confirma diálogos de salvar.
+- **Windows:** “abra o menu iniciar”, “mostrar área de trabalho”, “abra configurações de som”, “abra Downloads” ou “abrir Este Computador”. A cobertura é de destinos conhecidos, não de todos os ajustes do sistema. 
+- **Aplicativos:** “abra Spotify”; na área de trabalho ativa, o nome exato e único de um ícone também pode abrir o programa.
+- **Teclado:** “enviar”, “Enter” ou “tecla Enter” no alvo confirmado. Ditado literal não é convertido em tecla.
+- **Rolagem:** “rolar pra baixo/cima” executa um pequeno incremento único. Transcrições direcionais ambíguas não acionam rolagem; buscas explícitas por conteúdo podem usar uma sequência limitada e dependente de progresso. O aplicativo contém proteções contra reexecuções sem nova solicitação.
 
 ### Importante: a ferramenta não inclui serviço de IA nem cotas de API
 
-- **Visão e interpretação:** é necessária uma chave de API própria de um provedor compatível (OpenAI, Gemini, Cloudflare, Groq, etc., conforme o suporte do modelo a imagens), ou uma conta ChatGPT Plus ou outro plano elegível ao login oficial para aplicativos de código aberto. A disponibilidade desse acesso depende da conta e das regras do serviço.
+- **Visão e interpretação:** é necessária uma chave de API própria de um provedor compatível (OpenAI, Gemini, Cloudflare, Groq, etc., conforme suporte do modelo a imagens), ou uma conta ChatGPT Plus ou outro plano elegível ao login oficial para aplicativos de código aberto. A disponibilidade depende da conta e das regras do serviço.
 - **Transcrição:** configure separadamente um serviço compatível, com sua própria credencial, ou escolha um modelo local compatível e faça o download quando solicitado. O login do ChatGPT não fornece transcrição de áudio. O projeto não vende nem fornece cotas de transcrição.
-- **OpenCode:** se escolher a conexão local, instale e abra o [OpenCode Desktop](https://opencode.ai/) separadamente. As outras conexões não dependem dele. A disponibilidade, os modelos e as cotas são responsabilidade do provedor.
+- **OpenCode:** se escolher a conexão local, instale e abra o [OpenCode Desktop](https://opencode.ai/) separadamente. As outras conexões não dependem dele.
 - Os serviços externos podem ter limites, custos e regras de privacidade próprios. Confira-os antes de enviar informações sensíveis.
 
 ## Recursos
@@ -44,11 +52,11 @@ O modo usa a UI Automation do Windows, sem modelo de visão, sem extensão de na
 
 ## Atualizar
 
-Feche o Órbita Dive antes de executar o MSI mais recente. O instalador atualiza a pasta do programa por usuário e mantém dados, modelos e credenciais no perfil existente. Se for oferecido o atualizador EXE separado, ele aceita apenas os executáveis oficiais exatos da 0.1.59 ou da prévia 0.1.60, confere a integridade da carga e preserva uma cópia de segurança do executável anterior. O MSI é a opção indicada para instalações novas e para atualizar também o registro do Windows Installer.
+Feche o Órbita Dive antes de executar o MSI mais recente. O instalador atualiza a pasta do programa por usuário e mantém dados, modelos e credenciais no perfil existente. O MSI é o único instalador distribuído nesta versão.
 
 ## Compilar
 
-Baixe e extraia o pacote de fonte completo **Orbita-Dive-0.1.61-publicacao.zip** na página de Releases (não o arquivo ZIP automático do repositório). Requisitos: .NET SDK 9 e PowerShell. A execução gráfica exige um desktop Windows interativo.
+Baixe o [pacote de fonte completo](https://github.com/xsx3/orbita-dive/releases/download/v0.1.68/Orbita-Dive-0.1.68-publicacao.zip) da versão 0.1.68 (não o arquivo ZIP automático gerado pelo GitHub). Requisitos: .NET SDK 9 e PowerShell. A execução gráfica exige um desktop Windows interativo.
 
 ```powershell
 cd windows
@@ -61,7 +69,7 @@ O resultado está em `windows/dist/OrbitaDive-win-x64/`. Preserve toda a pasta R
 
 ## Validação, privacidade e segurança
 
-A versão 0.1.61 passou por 826 testes automatizados. O motor de números foi aprovado pelo responsável pelo projeto no Windows 11/Brave na versão de teste 0.1.60; a 0.1.61 acrescenta apenas a dica de descoberta no campo de comandos. A validação do instalador desta versão em uma instalação limpa de Windows ainda está pendente. Isso não garante compatibilidade com todos os aplicativos, computadores ou provedores. O instalador não possui assinatura de código. Não desative SmartScreen ou Defender para instalar. Confira o SHA-256 da release e relate alertas pelos Issues.
+A versão 0.1.68 passou por **1.037 testes automatizados**, foi compilada para Windows x64 e teve o ajuste de rolagem validado em teste de uso no Windows 11. Isso não equivale a homologação universal de todos os aplicativos nem de todos os microfones. O instalador não possui assinatura de código. Confira o SHA-256 e não desative SmartScreen ou Defender.
 
 Não compartilhe chaves, logs com dados pessoais, configurações privadas ou gravações de tela ao relatar problemas. Alguns comandos usam serviços externos; verifique a política de privacidade pertinente.
 
