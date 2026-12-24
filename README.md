@@ -6,9 +6,14 @@
 
 | Plataforma | Status |
 |---|---|
-| Windows 10/11 (x64) | Disponível — versão 0.1.68 |
+| Windows 10/11 (x64) | Estável 0.1.68; prévia 0.1.71 disponível |
 | Linux | Em desenvolvimento (planejamento; próxima plataforma) |
 | macOS | Em desenvolvimento (planejamento; após Linux) |
+
+## Versões disponíveis
+
+- **Estável recomendada: 0.1.68** — [Releases](https://github.com/xsx3/orbita-dive/releases/tag/v0.1.68).
+- **Prévia de teste: 0.1.71** — [MSI x64](https://github.com/xsx3/orbita-dive/releases/download/v0.1.71/Orbita-Dive-0.1.71-x64.msi) · [código-fonte completo](https://github.com/xsx3/orbita-dive/releases/download/v0.1.71/Orbita-Dive-0.1.71-publicacao.zip) · [notas](https://github.com/xsx3/orbita-dive/releases/tag/v0.1.71). Não substitui a versão estável. A prévia amplia a acessibilidade em páginas web e inclui filtragem local de eco na captura.
 
 ## Baixar e começar
 
@@ -26,6 +31,8 @@ Exemplos: “maximizar Brave”, “abrir nova aba”, “pesquisar Gmail”, �
 3. Após selecionar um controle, a numeração é ocultada. Se a página rolar ou mudar, ou a janela mudar, o mapa anterior perde validade. Diga **mostrar números** novamente. Para sair do modo, diga **ocultar números**.
 
 O campo de comando mostra uma dica discreta sobre a função. O modo usa UI Automation do Windows, sem modelo de visão, extensão de navegador ou cliques por aproximação de texto. Os controles numerados dependem da acessibilidade exposta pelo aplicativo; não é uma numeração de todos os textos. As marcas são revalidadas antes de acionar o alvo. O modo por voz continua usando o transcritor configurado.
+
+Na **prévia 0.1.71**, a numeração prioriza o conteúdo real da página, consulta adicionalmente MSAA quando necessário, e pode focalizar campos de pesquisa/edição que não sejam senhas. Alguns aplicativos Flutter Web precisam habilitar a árvore semântica antes que tecnologias assistivas possam usá-la; ao pedir “mostrar números”, o Órbita detecta o controle de acessibilidade padrão documentado e o ativa uma única vez, com revalidação de página e sem clicar por coordenadas. A cobertura depende dos controles realmente expostos; páginas sem semântica acessível não são numeradas por adivinhação.
 
 ### Comandos locais
 
@@ -49,14 +56,15 @@ O campo de comando mostra uma dica discreta sobre a função. O modo usa UI Auto
 - Controle semântico com UI Automation, seleção de links, guias e vídeo, navegação com prevenção de repetição.
 - Seleção independente de modelos de visão e transcrição, entradas por voz ou texto.
 - Configurações de privacidade e confirmação de ações sensíveis; credenciais protegidas pelo Windows.
+- Na prévia 0.1.71: filtro local de eco correlacionado antes do reconhecimento, com referência de reprodução curta em RAM; seleção explícita do microfone, sem troca silenciosa para outra entrada de áudio. O cancelamento depende da rota de áudio e da correlação efetivamente detectada.
 
 ## Atualizar
 
-Feche o Órbita Dive antes de executar o MSI mais recente. O instalador atualiza a pasta do programa por usuário e mantém dados, modelos e credenciais no perfil existente. O MSI é o único instalador distribuído nesta versão.
+Feche o Órbita Dive antes de executar o MSI da versão escolhida. O instalador atualiza a pasta do programa por usuário e mantém dados, modelos e credenciais no perfil existente. O MSI é o único instalador distribuído. A prévia é opcional e pode ter limitações; a versão estável continua recomendada. O MSI impede instalar uma versão anterior sobre uma mais recente.
 
 ## Compilar
 
-Baixe o [pacote de fonte completo](https://github.com/xsx3/orbita-dive/releases/download/v0.1.68/Orbita-Dive-0.1.68-publicacao.zip) da versão 0.1.68 (não o arquivo ZIP automático gerado pelo GitHub). Requisitos: .NET SDK 9 e PowerShell. A execução gráfica exige um desktop Windows interativo.
+Baixe o pacote de fonte completo correspondente à versão escolhida: [0.1.68 estável](https://github.com/xsx3/orbita-dive/releases/download/v0.1.68/Orbita-Dive-0.1.68-publicacao.zip) ou [0.1.71 prévia](https://github.com/xsx3/orbita-dive/releases/download/v0.1.71/Orbita-Dive-0.1.71-publicacao.zip) (não o arquivo ZIP automático gerado pelo GitHub). Requisitos: .NET SDK 9 e PowerShell. A execução gráfica exige um desktop Windows interativo.
 
 ```powershell
 cd windows
@@ -69,7 +77,7 @@ O resultado está em `windows/dist/OrbitaDive-win-x64/`. Preserve toda a pasta R
 
 ## Validação, privacidade e segurança
 
-A versão 0.1.68 passou por **1.037 testes automatizados**, foi compilada para Windows x64 e teve o ajuste de rolagem validado em teste de uso no Windows 11. Isso não equivale a homologação universal de todos os aplicativos nem de todos os microfones. O instalador não possui assinatura de código. Confira o SHA-256 e não desative SmartScreen ou Defender.
+A versão 0.1.68 passou por **1.037 testes automatizados**, foi compilada para Windows x64 e teve o ajuste de rolagem validado em teste de uso no Windows 11. A prévia 0.1.71 passou por **1.069 testes automatizados** e o reconhecimento de controles em uma página web Flutter foi confirmado em teste de uso no Brave/Windows 11. Isso não equivale a homologação universal de todos os aplicativos nem de todos os microfones. O instalador não possui assinatura de código. Confira o SHA-256 e não desative SmartScreen ou Defender.
 
 Não compartilhe chaves, logs com dados pessoais, configurações privadas ou gravações de tela ao relatar problemas. Alguns comandos usam serviços externos; verifique a política de privacidade pertinente.
 
