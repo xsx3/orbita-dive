@@ -6,7 +6,7 @@
 
 | Plataforma | Status |
 |---|---|
-| Windows 10/11 (x64) | Estável 0.1.88; pré-release 0.1.89 disponível |
+| Windows 10/11 (x64) | Estável 0.1.100 disponível |
 | Linux | Desenvolvimento em pausa; sem lançamento público |
 | macOS | Planejado; sem lançamento público |
 
@@ -16,16 +16,16 @@
 
 ## Versões disponíveis
 
-- **Estável recomendada: 0.1.88** — [Release](https://github.com/xsx3/orbita-dive/releases/tag/v0.1.88) · [MSI x64](https://github.com/xsx3/orbita-dive/releases/download/v0.1.88/Orbita-Dive-0.1.88-x64.msi) · [Código-fonte completo](https://github.com/xsx3/orbita-dive/releases/download/v0.1.88/Orbita-Dive-0.1.88-publicacao.zip).
+- **Estável recomendada: 0.1.100** — [Release](https://github.com/xsx3/orbita-dive/releases/tag/v0.1.100) · [MSI x64](https://github.com/xsx3/orbita-dive/releases/download/v0.1.100/Orbita-Dive-0.1.100-x64.msi) · [Código-fonte completo](https://github.com/xsx3/orbita-dive/releases/download/v0.1.100/Orbita-Dive-0.1.100-publicacao.zip).
 - **Pré-release 0.1.89** — [MSI x64](https://github.com/xsx3/orbita-dive/releases/download/v0.1.89/Orbita-Dive-0.1.89-x64.msi) · [código-fonte completo](https://github.com/xsx3/orbita-dive/releases/download/v0.1.89/Orbita-Dive-0.1.89-publicacao.zip) · [notas e correções](https://github.com/xsx3/orbita-dive/releases/tag/v0.1.89). Não substitui a estável.
-- **Versões anteriores:** [0.1.71 estável anterior](https://github.com/xsx3/orbita-dive/releases/tag/v0.1.71) · [0.1.86 pré-release anterior](https://github.com/xsx3/orbita-dive/releases/tag/v0.1.86) · [histórico completo](https://github.com/xsx3/orbita-dive/releases).
+- **Versões anteriores:** [0.1.88 estável anterior](https://github.com/xsx3/orbita-dive/releases/tag/v0.1.88) · [0.1.71 estável anterior](https://github.com/xsx3/orbita-dive/releases/tag/v0.1.71) · [0.1.86 pré-release anterior](https://github.com/xsx3/orbita-dive/releases/tag/v0.1.86) · [histórico completo](https://github.com/xsx3/orbita-dive/releases).
 
 > [!IMPORTANT]
 > **Para melhores resultados, configure o esforço de raciocínio da IA em Médio ou superior.** Abra **Modelo e conexão → Esforço** e escolha pelo menos **Médio**, quando o modelo/provedor oferecer essa opção. Nos testes de uso do projeto, elevar o esforço de Baixo para Médio melhorou significativamente a interpretação de comandos. Baixo e Mínimo priorizam velocidade e podem errar mais. Esforço maior pode aumentar o tempo de resposta e o consumo da API.
 
 ## Baixar e começar
 
-1. Baixe o [instalador MSI x64](https://github.com/xsx3/orbita-dive/releases/download/v0.1.88/Orbita-Dive-0.1.88-x64.msi) na página da [versão 0.1.88](https://github.com/xsx3/orbita-dive/releases/tag/v0.1.88).
+1. Baixe o [instalador MSI x64](https://github.com/xsx3/orbita-dive/releases/download/v0.1.100/Orbita-Dive-0.1.100-x64.msi) na página da [versão 0.1.100](https://github.com/xsx3/orbita-dive/releases/tag/v0.1.100).
 2. Instale, abra o Órbita Dive e vá a **Modelo e conexão**.
 3. Para usar a IA, configure um provedor de visão; para usar voz, configure um transcritor em **Voz e privacidade**. Os comandos locais digitados não precisam de chave de API.
 4. Pressione Alt + Espaço para digitar um comando, ou configure o microfone e diga **Órbita** seguido da ação.
@@ -73,7 +73,7 @@ Feche o Órbita Dive antes de executar o MSI da versão escolhida. O instalador 
 
 ## Compilar
 
-Baixe o pacote de fonte completo correspondente à versão escolhida: [0.1.88 estável](https://github.com/xsx3/orbita-dive/releases/download/v0.1.88/Orbita-Dive-0.1.88-publicacao.zip) ou outra versão no histórico de releases (não o arquivo ZIP automático gerado pelo GitHub). Requisitos: .NET SDK 9 e PowerShell. A execução gráfica exige um desktop Windows interativo.
+Baixe o pacote de fonte completo correspondente à versão escolhida: [0.1.100 estável](https://github.com/xsx3/orbita-dive/releases/download/v0.1.100/Orbita-Dive-0.1.100-publicacao.zip) ou outra versão no histórico de releases (não o arquivo ZIP automático gerado pelo GitHub). Requisitos: .NET SDK 9 e PowerShell. A execução gráfica exige um desktop Windows interativo.
 
 ```powershell
 cd windows
@@ -85,6 +85,8 @@ dotnet test src/Benson.Tests/Benson.Tests.csproj -c Release
 O resultado está em `windows/dist/OrbitaDive-win-x64/`. Preserve toda a pasta Resources e as licenças. Consulte a [documentação do MSI](windows/installer/README.md).
 
 ## Validação, privacidade e segurança
+
+A versão estável 0.1.100 passou por **1.327 testes automatizados**, compilação Windows x64, conferência da integridade do MSI e teste prático aprovado pelo mantenedor. Inclui reconhecimento aproximado, interrupção por nova ordem, busca de até cinco segundos e rolagem intensa. Consulte as [notas completas](https://github.com/xsx3/orbita-dive/releases/tag/v0.1.100).
 
 A versão 0.1.88 passou por **1.248 testes automatizados**, compilação Windows x64, conferência do MSI e teste de uso aprovado pelo mantenedor. A pré-release 0.1.89 passou por **1.266 testes automatizados**, compilação Windows x64, conferência do MSI e teste de uso aprovado pelo mantenedor. A leitura semântica depende da acessibilidade do aplicativo, e o reconhecimento visual ainda pode não localizar ou acionar alguns controles. Isso não equivale a homologação universal de aplicativos, sites ou microfones. O instalador não possui assinatura de código; confira o SHA-256 e não desative SmartScreen ou Defender.
 
